@@ -223,7 +223,7 @@
   });
   root.addEventListener('keydown', function (e) {
     if (st.phase !== 'q') return;
-    if (e.target.matches('input')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input')) return;
     var k = e.key.toUpperCase();
     if (LETTERS.indexOf(k) > -1) { st.answers[st.at] = k; save(); renderQuestion(); return; }
     /* ARIA radiogroup keyboard pattern: Down/Right moves to (and selects) the next

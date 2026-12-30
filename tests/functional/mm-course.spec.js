@@ -97,3 +97,16 @@ test('slides show one action at a time, enlarge the picture, list every slide an
   await page.getByRole('button', { name: 'Increase text size' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-text-size', 'lg');
 });
+
+test('keyboard shortcuts such as Ctrl+C leave the chosen test answer alone', async ({ page }) => {
+  await page.goto(`${base}/assessments/pre-test.html`);
+  await page.getByLabel('Your full name').fill('Sample Tester');
+  await page.getByRole('button', { name: /^Start the/ }).click();
+  await page.keyboard.press('b');
+  const chosen = () => page.locator('.opt').evaluateAll(all => all.map(o => o.outerHTML.replace(/ (tabindex|data-focus)="[^"]*"/g, '')).join());
+  const before = await chosen();
+  for (const key of ['Control+c', 'Control+a', 'Meta+c', 'Alt+d']) await page.keyboard.press(key);
+  expect(await chosen()).toBe(before);
+  await page.keyboard.press('c');
+  expect(await chosen()).not.toBe(before);
+});
