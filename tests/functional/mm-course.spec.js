@@ -110,3 +110,18 @@ test('keyboard shortcuts such as Ctrl+C leave the chosen test answer alone', asy
   await page.keyboard.press('c');
   expect(await chosen()).not.toBe(before);
 });
+
+test('the skip link moves focus into the lesson and stays on the same slide', async ({ page }) => {
+  await page.goto(`${base}/weeks/week-02/presentation.html#20`);
+  await page.waitForFunction(() => window.MMDeck);
+  const title = page.locator('.slide.is-active h1, .slide.is-active h2').first();
+  const before = await title.textContent();
+  await page.locator('a.skip').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement.closest('#main'));
+  await page.waitForTimeout(300);
+  expect(await title.textContent()).toBe(before);
+  await page.reload();
+  await page.waitForFunction(() => window.MMDeck);
+  await expect(title).toHaveText(before);
+});

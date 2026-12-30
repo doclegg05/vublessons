@@ -162,7 +162,7 @@
   var x0 = null;
   deck.addEventListener('pointerdown', function (e) { x0 = e.pointerType === 'touch' && !isOver() ? e.clientX : null; });
   deck.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (dx < -60) next(); else if (dx > 60) prev(); });
-  addEventListener('hashchange', function () { go(fromHash() || 0); });
+  addEventListener('hashchange', function () { var n = fromHash(); if (n !== null) go(n); });
   var refit = function () { if (!isOver()) fit(slides[index]); };
   addEventListener('resize', refit); new MutationObserver(refit).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-text-size'] });
   if (doc.fonts) doc.fonts.ready.then(refit);
