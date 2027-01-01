@@ -73,7 +73,7 @@ def home():
 <section aria-labelledby="weeks"><h2 id="weeks">The seven weeks</h2><ol class="weeks">{''.join(week_card(n) for n in range(1, 8))}</ol></section>
 <section aria-labelledby="take"><h2 id="take">Take home</h2><div class="cols"><div><h3>Blank copies</h3><ul>{blanks}</ul></div><div><h3>Handouts</h3><ul>{sheets}</ul></div>
 <div class="wide"><h3>Official blank forms</h3><p>These are real forms. Print them and fill them in at home. Do not sign until you are with your witnesses and a notary.</p><ul>{forms}<li>{link(f"{BASE}/forms/financial-power-of-attorney.html", "West Virginia Statutory Form Power of Attorney (money and property)")} <span>(prints from this site)</span></li></ul></div></div></section>
-<section aria-labelledby="tests"><h2 id="tests">Tests and course papers</h2><div class="links">{link(f"{BASE}/assessments/pre-test.html", "Pre-test")}{link(f"{BASE}/assessments/post-test.html", "Post-test")}{link(f"{BASE}/syllabus.html", "Syllabus")}{link(f"{BASE}/instructor-guide.html", "Instructor guide")}</div></section>
+<section aria-labelledby="tests"><h2 id="tests">Tests and course papers</h2><div class="links">{link(f"{BASE}/assessments/pre-test.html", "Pre-test")}{link(f"{BASE}/assessments/post-test.html", "Post-test")}{link(f"{BASE}/syllabus.html", "Syllabus")}</div></section>
 <section class="note" aria-labelledby="fresh"><h2 id="fresh">Sharing this computer?</h2><p>This clears test answers, worksheet typing and lesson places from the last person. A test that is still waiting to send is kept.</p><button type="button" data-fresh>Start fresh on this computer</button><p role="status" data-fresh-status></p></section>'''
     script = '''<script>
 document.querySelector('[data-fresh]').addEventListener('click', function () {

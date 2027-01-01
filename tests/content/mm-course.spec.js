@@ -32,6 +32,13 @@ test('pre-test and post-test are parallel, and only cover Weeks 1 to 6', () => {
   for (const d of Items.domains) expect(syllabus).toContain(`${d.name} ${counts[d.id]}`);
 });
 
+test('only instructor pages link to the instructor guide or an answer key', () => {
+  const staff = /(instructor-guide|instructor-notes|answer-key|lesson-plan|run-sheet)\.html$/;
+  const open = pages.filter(f => !staff.test(f) && /href="[^"]*(instructor-guide|instructor-notes|answer-key)/.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(dir, f));
+  expect(open).toEqual([]);
+  expect(fs.readFileSync(path.join(root, 'instructors/index.html'), 'utf8')).toContain('/courses/money-management/instructor-guide.html');
+});
+
 test('no page has an outside script, style or picture, a video, or old course names', () => {
   for (const f of pages) {
     const h = fs.readFileSync(f, 'utf8'), name = path.relative(dir, f);
