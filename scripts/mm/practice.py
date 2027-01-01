@@ -15,8 +15,15 @@ def e(t):
     return html.escape(str(t), quote=True)
 
 
-def official(*paras):
-    return '<div class="official"><h3>On the official form</h3>' + ''.join(f'<p>{e(p)}</p>' for p in paras) + '</div>'
+def official(*paras, after=''):
+    return '<div class="official"><h3>On the official form</h3>' + ''.join(f'<p>{e(p)}</p>' for p in paras) + after + '</div>'
+
+
+def agent_signs():
+    """The two blanks and their caption, the same as on the printable form."""
+    gap = '<span class="gap" role="img" aria-label="blank"></span>'
+    line, caption = O.AGENT_SIGNS.split(' ', 1)
+    return f'<p class="fill">{gap}<span>{e(line.strip("_"))}</span>{gap}</p><p class="hint">{e(caption)}</p>'
 
 
 def field(fid, label, fact, note='', area=False):
@@ -85,7 +92,7 @@ FINANCIAL = [
      locked('Your signature, and date', 'Not signed') + locked('Your name, address and phone', f'{R.NAME}, {R.STREET}, {R.CITY}, {R.PHONE}', 'Filled in for you.') + locked('Notary public', 'Not notarized', 'Locked. On the real form, a notary watches the signing and completes this part.')
      + '<p class="note">The West Virginia form has a place for a notary. It has no lines for witnesses.</p>'),
     ('What the agent promises', 'These pages are for David. Give the agent a copy to read.',
-     '<div class="plain"><h3>In plain words</h3><p>Do what Ruth would want. Keep her money apart from yours. Write down every dollar in and out. Stop when she dies or cancels the form. An agent who breaks the rules may have to pay for the harm.</p></div>' + official(O.DUTIES_INTRO, *O.DUTIES) + official(O.DUTIES_MORE_INTRO, *O.DUTIES_MORE) + official(O.ENDS_INTRO, *O.ENDS) + official(*O.LIABILITY)),
+     '<div class="plain"><h3>In plain words</h3><p>Do what Ruth would want. Keep her money apart from yours. Write down every dollar in and out. Stop when she dies or cancels the form. An agent who breaks the rules may have to pay for the harm.</p></div>' + official(O.DUTIES_INTRO, *O.DUTIES, after=agent_signs()) + official(O.DUTIES_MORE_INTRO, *O.DUTIES_MORE) + official(O.ENDS_INTRO, *O.ENDS) + official(*O.LIABILITY)),
 ]
 
 DONE = {

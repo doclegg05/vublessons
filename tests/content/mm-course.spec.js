@@ -49,6 +49,16 @@ test('the blank financial form keeps every word of the saved statute form', () =
   expect(words(text(form))).toBe(words(law.slice(law.indexOf('State of West Virginia')).join(' ')));
 });
 
+test('the practice financial form keeps every word of the agent pages, with the signing line', () => {
+  const law = fs.readFileSync(path.join(root, 'scripts/mm/law/wv-code-39B-3-101.txt'), 'utf8').split('\n');
+  const headings = ['Agent’s Duties', 'Termination of Agent’s Authority', 'Liability of Agent'];
+  const words = s => s.replace(/_+/g, ' ').match(/[A-Za-z0-9§’]+/g).join(' ');
+  const part = read('practice/financial-form.html').match(/<section class="part" id="part-8"[\s\S]*?<\/section>/)[0];
+  const boxes = [...part.matchAll(/<div class="official"><h3>[^<]*<\/h3>([\s\S]*?)<\/div>/g)].map(m => m[1]).join(' ').replace(/&#x27;/g, '’');
+  expect(words(text(boxes))).toBe(words(law.slice(law.indexOf('Agent’s Duties')).filter(l => !headings.includes(l.trim())).join(' ')));
+  expect(boxes).toMatch(/aria-label="blank"><\/span><span>by<\/span><span class="gap" role="img" aria-label="blank">/);
+});
+
 test('every Office file is a real zip package', () => {
   const files = fs.readdirSync(path.join(dir, 'files')).filter(f => !f.startsWith('.'));
   expect(files.length).toBe(15);
