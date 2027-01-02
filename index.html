@@ -128,9 +128,50 @@
       .badge{width:82px}
     }
     @media (prefers-reduced-motion: reduce){.flag-video{display:none!important}}
+
+    /* ── Opening film (shared/opening.js). Without html[data-opening] the cover is never shown. ── */
+    .vub-opening{display:none}
+    @media screen{
+      [data-opening] .vub-opening{display:block;position:fixed;inset:0;z-index:1000;background:linear-gradient(180deg,#2C5AA0,#6F95CC 55%,#C9D9EE)}
+      .vub-opening canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+      [data-opening] .vub-opening button{position:absolute;right:16px;bottom:16px;min-height:52px;padding:0 22px;border-radius:10px;border:2px solid var(--navy);background:rgba(255,255,255,.9);color:var(--navy-deep);font:700 1.05rem var(--font-body);cursor:pointer}
+      [data-opening] .vub-opening button:focus-visible{outline:4px solid var(--focus);outline-offset:0;box-shadow:0 0 0 8px var(--navy-deep)}
+      /* the seal is flying home: the page shows and can be used */
+      [data-opening=land] .vub-opening,[data-opening=skip] .vub-opening{background:none;pointer-events:none}
+      [data-opening=land] .vub-opening button{visibility:hidden}
+      [data-opening=skip] .vub-opening{opacity:0;transition:opacity .3s}
+      [data-opening=play] .vub-appbar img.seal,[data-opening=land] .vub-appbar img.seal{visibility:hidden}
+      /* the moving flag is heavy to draw; it waits under the cover */
+      [data-opening=wait] .welcome,[data-opening=play] .welcome{visibility:hidden}
+    }
   </style>
+  <script>
+  /* Opening film gate: runs before the first paint, so the page never shows and then hides.
+     Plays once per browser tab; never for reduced motion or a link to a section of the page.
+     Until shared/opening.js takes over, this also lets a visitor skip, and after 2.5 s the cover goes by itself. */
+  (function (h) {
+    var KEY = 'vub:opening:v1', seen, kinds = ['click', 'keydown', 'wheel', 'touchmove'];
+    try { seen = sessionStorage.getItem(KEY); } catch (e) {}
+    if (seen || location.hash.length > 1 || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    h.setAttribute('data-opening', 'wait');
+    (window.vubOpeningSeal = new Image()).src = '/assets/vub-seal-badge-film.webp';
+    function waiting() { return h.getAttribute('data-opening') === 'wait'; }
+    function off() { if (waiting()) { h.removeAttribute('data-opening'); dispatchEvent(new Event('vub-opening-over')); } }
+    function skip(e) {
+      if (waiting()) {
+        if (e.type === 'click' ? e.target.tagName !== 'BUTTON' : e.type === 'keydown' && (/^(Tab|Shift|Control|Alt|Meta)$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey)) return;
+        off();
+        try { sessionStorage.setItem(KEY, '1'); } catch (x) {}
+      }
+      kinds.forEach(function (k) { removeEventListener(k, skip); });
+    }
+    kinds.forEach(function (k) { addEventListener(k, skip, { passive: true }); });
+    setTimeout(off, 2500);
+  })(document.documentElement);
+  </script>
 </head>
 <body class="vub-brand">
+  <div class="vub-opening"><canvas aria-hidden="true"></canvas><button type="button">Skip <span aria-hidden="true">▸</span></button></div>
   <div class="vub-bunting" aria-hidden="true"></div>
   <!-- app bar injected by shell.js -->
 
@@ -294,6 +335,7 @@
   <script src="/shared/glossary.js" defer></script>
   <script src="/shared/shell.js" defer></script>
   <script src="/shared/text-size.js" defer></script>
+  <script src="/shared/opening.js" defer></script>
   <script>
   (function () {
     var video = document.querySelector('.flag-video');
@@ -314,8 +356,17 @@
       video.style.opacity = '1';
       video.play().catch(function () {});
     }
-    if (video.readyState >= 2) reveal();
-    else video.addEventListener('canplay', reveal, { once: true });
+    function start() {
+      video.autoplay = true;
+      if (video.readyState >= 2) reveal();
+      else { video.addEventListener('canplay', reveal, { once: true }); video.play().catch(function () {}); }
+    }
+    // The opening film covers the page first, so the flag video starts when the page shows.
+    if (document.documentElement.hasAttribute('data-opening')) {
+      video.autoplay = false;
+      video.pause();
+      window.addEventListener('vub-opening-over', start, { once: true });
+    } else start();
   })();
 
   /* Render course cards from courses.json (data-driven; add a course = edit JSON) */

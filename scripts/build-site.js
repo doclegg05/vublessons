@@ -54,8 +54,8 @@ for (const item of PUBLISH) copyRecursive(path.join(ROOT, item), path.join(SITE_
 const REQUIRED_FILES = [
   "index.html", "courses.json",
   "shared/brand.css", "shared/shell.css", "shared/shell.js", "shared/text-size.js",
-  "shared/progress.js", "shared/glossary.js",
-  "assets/vub-usflag.svg", "assets/vub-seal-white.png",
+  "shared/progress.js", "shared/glossary.js", "shared/opening.js",
+  "assets/vub-usflag.svg", "assets/vub-seal-white.png", "assets/vub-seal-badge-film.webp",
   "assets/fonts/source-sans-3-latin-400-normal.woff2",
 ];
 const missingBuilt = REQUIRED_FILES.filter((f) => !fs.existsSync(path.join(SITE_ROOT, f)));
