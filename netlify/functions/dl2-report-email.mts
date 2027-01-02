@@ -8,7 +8,7 @@ import { gmailSender } from './_shared/mail.mts';
 export default {
   async formSubmitted(event: FormSubmittedEvent) {
     if (Netlify.context?.deploy.context !== 'production' || Netlify.env.get('DL2_PDF_EMAIL_ENABLED') !== 'true') return;
-    if (!/^DL2-(PRE|POST)-/.test(event.data['record-id'] || '')) return;
+    if (!/^(DL2|MM)-(PRE|POST)-/.test(event.data['record-id'] || '')) return;
     const password = Netlify.env.get('DL2_GMAIL_APP_PASSWORD');
     const sender = password ? gmailSender(password) : null;
     const store = getStore({ name: 'dl2-report-delivery', consistency: 'strong' });

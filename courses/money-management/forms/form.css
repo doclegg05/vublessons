@@ -1,0 +1,25 @@
+/* Blank statutory power of attorney: plain black on white, made to print. */
+*, *::before, *::after { box-sizing:border-box; }
+body { margin:0; background:#e9edf4; color:#000; font:18px/1.5 Georgia, 'Times New Roman', serif; }
+.tell { max-width:850px; margin:20px auto; padding:16px 22px; background:#fff; border:1px solid var(--navy); border-top:5px solid var(--red-dark); font-family:var(--font-body); }
+.tell p { margin:0 0 12px; }
+.tell a { display:inline-block; padding:10px 8px; color:var(--navy); }
+.tell button { min-height:44px; padding:8px 18px; border:0; border-radius:6px; background:var(--navy); color:#fff; font:600 1rem var(--font-body); cursor:pointer; }
+:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
+main { max-width:850px; margin:0 auto; padding:56px 64px; background:#fff; }
+.state { margin:0; text-align:center; }
+h1 { margin:4px 0 20px; text-align:center; font-size:1.5rem; }
+h2 { margin:28px 0 8px; font-size:1.1rem; }
+h3 { margin:20px 0 6px; font-size:1.05rem; }
+p { margin:8px 0; }
+.fill { display:flex; flex-wrap:nowrap; align-items:flex-end; gap:8px; min-height:34px; margin:4px 0; }
+.fill span:not(.gap) { flex:none; max-width:70%; }
+.gap { flex:1; border-bottom:1px solid #000; min-width:80px; }
+.rule { height:32px; margin:0; border-bottom:1px solid #000; }
+.hint { margin:2px 0 8px; font-size:.9rem; }
+.init { display:flex; align-items:flex-end; gap:12px; margin:8px 0; }
+.ibox { flex:none; width:56px; height:26px; border-bottom:1px solid #000; }
+footer { max-width:850px; margin:0 auto 32px; padding:12px 64px; font-size:.85rem; }
+@media (max-width:600px) { main, footer { padding-inline:20px; } .fill { flex-wrap:wrap; } }
+@page { size:letter; margin:.75in; }
+@media print { body { background:#fff; font-size:11.5pt; line-height:1.4; } .no-print, .vub-textsize-float { display:none !important; } main { max-width:none; padding:0; } footer { max-width:none; padding:12pt 0 0; } h2, h3, .hint { break-after:avoid; } p { break-inside:avoid; } h2.agent { break-before:page; } }

@@ -84,6 +84,70 @@
         { "n": 5, "title": "Keep your accounts and messages safe", "topic": "Add words so color is never the only clue, secure a new account, and check a suspicious message a safer way.", "path": "courses/digital-literacy-2/weeks/week-05/presentation.html", "statusKey": "dl2:w5" },
         { "n": 6, "title": "Guide an AI agent to improve a web app", "topic": "Test a small resource-finder app, write a clear request for an AI agent, review and retest what the agent changed, then review the whole course and take the post-test.", "path": "courses/digital-literacy-2/weeks/week-06/presentation.html", "statusKey": "dl2:w6" }
       ]
+    },
+    {
+      "id": "money-management",
+      "title": "Money Management",
+      "subtitle": "Seven weeks to organize your money, your papers and your wishes.",
+      "type": "weeks",
+      "progressKey": "mm",
+      "category": "Finance",
+      "emphasis": "Hands-on labs",
+      "path": "courses/money-management/",
+      "entry": "courses/money-management/index.html",
+      "preTest": "courses/money-management/assessments/pre-test.html",
+      "postTest": "courses/money-management/assessments/post-test.html",
+      "lessons": [
+        {
+          "n": 1,
+          "title": "Where the money goes",
+          "topic": "Record a month of money in and out, sort it into groups, and find what is left.",
+          "path": "courses/money-management/weeks/week-01/presentation.html",
+          "statusKey": "mm:w1"
+        },
+        {
+          "n": 2,
+          "title": "A budget that works",
+          "topic": "Plan a month, set money aside for yearly bills, and handle a surprise.",
+          "path": "courses/money-management/weeks/week-02/presentation.html",
+          "statusKey": "mm:w2"
+        },
+        {
+          "n": 3,
+          "title": "Where everything is",
+          "topic": "List accounts, bills, papers and people so family can help.",
+          "path": "courses/money-management/weeks/week-03/presentation.html",
+          "statusKey": "mm:w3"
+        },
+        {
+          "n": 4,
+          "title": "Your medical wishes",
+          "topic": "Compare the West Virginia medical forms and practice filling one in.",
+          "path": "courses/money-management/weeks/week-04/presentation.html",
+          "statusKey": "mm:w4"
+        },
+        {
+          "n": 5,
+          "title": "Money decisions and the registry",
+          "topic": "Choose a money agent safely, practice the form, and get ready to use the registry.",
+          "path": "courses/money-management/weeks/week-05/presentation.html",
+          "statusKey": "mm:w5"
+        },
+        {
+          "n": 6,
+          "title": "Ready for family, ready to sign",
+          "topic": "Plan the first days, build a family binder, review, and sign if you are ready.",
+          "path": "courses/money-management/weeks/week-06/presentation.html",
+          "statusKey": "mm:w6"
+        },
+        {
+          "n": 7,
+          "title": "Test day",
+          "topic": "Take the post-test and finish class papers. No lesson today.",
+          "path": "courses/money-management/weeks/week-07/index.html",
+          "statusKey": "mm:w7"
+        }
+      ]
     }
   ]
 }

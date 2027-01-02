@@ -2,7 +2,7 @@
 
 ## Project Overview
 - **Name**: VUB Learning platform (`vublessons`)
-- **Description**: Static site hosting three Veterans Upward Bound courses — Intermediate Computer Skills (8 wks), Financial Readiness (5 modules), Digital Literacy L1 (5 wks)
+- **Description**: Static site hosting five Veterans Upward Bound courses (see the table in `AGENTS.md`)
 - **Tech stack**: Static HTML/CSS/JS, no framework. Node build script (copy-only), Playwright tests, Python link checker
 - **Repo**: https://github.com/doclegg05/vublessons — renamed from `VUB-Financial-Readiness` on 2026-07-28; GitHub redirects the old URL
 - **Live**: https://vublessons.com (Netlify project `vubcourse`, builds `main` → `dist/site`)
@@ -11,12 +11,15 @@
 DL2 Weeks 3 to 6 are guided, follow-the-leader lessons. Weeks 3 and 4 are on `main` (PRs #42 and #43). Weeks 5 and 6 merged 2026-10-26 (PR #45). The post-test moves from Week 5 to Week 6, after a course review of Weeks 1 to 5. Week 2 is still a four-mission week with a capstone.
 
 ## Last Session
-- **Date**: 2026-11-02
-- **What we worked on**: Post-test v2 for the last night of the DL2 cohort. Items 5, 6, 7, 9 and 11 rewritten to match the lessons as taught; the Week 6 review question 7 and Week 2 recap updated. No Week 6 material on the test. Details in `docs/digital-literacy-2/HANDOFF.md` "Post-test v2".
-- **What we decided**: pre-test stays on v1 (already taken); each form has its own version; item 7 is the one post item whose skill differs from the pre-test.
-- **Where we left off**: PR #46 merged and live (repo and vublessons.com `os/items.js` hashes match). All 20 post items audited against the Weeks 1 to 5 decks and worksheets: aligned, no item changes needed. Then fixed Week 6 review question 6 (now an AI answer against the organization's page), the item 5 skill label and the MFA wording in post item 19's feedback. Not yet done: Britt's test submission on the live site.
+- **Date**: 2026-12-30
+- **What we worked on**: Built the whole Money Management course (7 weeks) on branch `t3/money-management-end-of-life-course`. Spec: `docs/superpowers/specs/2026-12-29-money-management-design.md`. Plan: `docs/superpowers/plans/2026-12-29-money-management.md`. Rebuild with `python3 scripts/mm/build.py`; never hand-edit generated pages. The hand-written parts are `courses/money-management/os/` and `practice/*.js|css`.
+- **What we decided**: practice form first, then the official form; signing at the end of Week 6; Week 7 is test, paperwork and make-up signing with no lecture; no legal review; the course must work without a notary on staff. Test records use `MM-` IDs and the same results-email function as DL2.
+- **Slide redesign (2026-12-30)**: Britt liked the course but rejected the dark neon deck look and picked "Homeplace" (a drawn West Virginia landscape that moves as the lesson does). All six decks (282 slides) now use `os/homeplace.css` and `os/deck.js`; art sources are in `scripts/mm/art/`. DL2 keeps its own look. `design-samples/` holds the three samples Britt chose from and is not published; delete it when Britt agrees.
+- **Where we left off**: Britt approved committing and opening a pull request on 2026-12-30. Not merged and not live. Merging to `main` publishes the course, so it waits for Britt's word.
 
 ## Open Items
+- [ ] **Money Management before it is taught (start January or February 2027, not set):** Britt reviews; commit, PR and merge on Britt's word; then confirm Netlify lists forms `mm-pretest` and `mm-posttest`, turn on notifications, send one trial test. Try the Week 1, 2, 3, 5 and 6 Office files on a lab PC. Set the class location in `os/paper.js`.
+- [ ] **Money Management facts to confirm by phone:** 800-352-6513 takes adult abuse reports; whether a notary may also be a witness; county recording of the financial form; legal aid scope. Recheck forms, fax number and prices within two weeks of the start.
 - [ ] **DL2 Mission Control go-live checks (Week 1 was taught 2026-09-28; these were not re-verified):** enable Netlify form detection → push `feat/dl2-mission-control`, PR, merge → confirm forms `dl2-pretest`/`dl2-posttest` listed + email notifications on → one test submission → test print.
 - [x] ~~DL2 Week 2~~ rebuilt for AI-assisted search and merged 2026-10-05 (PR #31).
 - [x] ~~DL2 Weeks 3 to 6 guided rebuilds~~ Weeks 3 and 4 merged (PRs #42, #43); Weeks 5 and 6 built 2026-10-23, readiness fixes 2026-10-26, PR #45.

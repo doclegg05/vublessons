@@ -3,11 +3,11 @@
 ## What this repo is
 
 **VUB Learning** — the Veterans Upward Bound course platform for WV Veterans Upward
-Bound. It is a **static site hosting four independent courses**, not a single course.
+Bound. It is a **static site hosting five independent courses**, not a single course.
 
 > **Repo naming:** this repo was renamed `VUB-Financial-Readiness` → **`vublessons`** on
 > 2026-07-28, matching the `package.json` name. It carried the old name from when it held
-> only the Financial Readiness course — which is now **one of four** courses here.
+> only the Financial Readiness course — which is now **one of five** courses here.
 > GitHub redirects the old URL, so stale clones and links keep working, but use
 > `doclegg05/vublessons`. Older `docs/` and `_archive/` references to the previous name
 > are historical and were left as-is.
@@ -24,6 +24,7 @@ Bound. It is a **static site hosting four independent courses**, not a single co
 | `financial-readiness` | VUB Financial Readiness | 5 modules | `fr` | `courses/financial-readiness/financial-readiness.html` |
 | `digital-literacy-1` | Digital Literacy — Level 1 (IC3 GS6) | 5 weeks | `dl1` | `courses/digital-literacy-1/index.html` |
 | `digital-literacy-2` | Digital Literacy — Level 2 (IC3 GS6 + web app extension) | 6 weeks | `dl2` | `courses/digital-literacy-2/index.html` |
+| `money-management` | Money Management (built by `scripts/mm/build.py`) | 7 weeks | `mm` | `courses/money-management/index.html` |
 
 `courses.json` at the repo root is the **catalog source of truth**. It drives the homepage
 cards and each course console. Adding or renaming a lesson means editing `courses.json`
@@ -41,7 +42,7 @@ Design spec: `docs/specs/2026-06-24-digital-literacy-l1-design.md`.
 index.html          # platform homepage (catalog, data-driven from courses.json)
 404.html
 courses.json        # CATALOG — drives homepage + consoles
-courses/            # the four course trees (see table above)
+courses/            # the five course trees (see table above)
 instructors/        # intake form, class rosters, assessment service kit, syllabus overview
 shared/             # cross-course CSS/JS — loaded by every page via /shared/... absolute paths
 assets/             # brand images, seal, flag, self-hosted fonts
