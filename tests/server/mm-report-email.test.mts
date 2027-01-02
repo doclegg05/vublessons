@@ -29,3 +29,16 @@ test('a record from one course is never graded as the other', () => {
   assert.throws(() => reportFromFields({ ...mm, 'record-id': 'XX-PRE-20270128-1057-ST-1234abcd' }));
   assert.throws(() => reportFromFields({ ...mm, score: '0/20' }));
 });
+test('no score bar covers the name of its topic', async () => {
+  const Page = ((PDFLib as any).default || PDFLib).PDFPage.prototype, { drawText, drawRectangle } = Page;
+  const names: any[] = [], bars: any[] = [];
+  Page.drawText = function (s: string, o: any) { names.push({ s, end: o.x + o.font.widthOfTextAtSize(s, o.size), ...o }); return drawText.call(this, s, o); };
+  Page.drawRectangle = function (o: any) { bars.push(o); return drawRectangle.call(this, o); };
+  try { await buildAttachment(reportFromFields(fields()).report); } finally { Object.assign(Page, { drawText, drawRectangle }); }
+  for (const d of Items.domains) {
+    const name = names.find(n => n.s === d.name);
+    assert.ok(name, d.name);
+    const bar = bars.find(b => b.y === name.y && b.x > name.x && b.height === 6);
+    assert.ok(bar && name.end + 4 <= bar.x, d.name + ' ends at ' + name.end + ', bar starts at ' + bar?.x);
+  }
+});

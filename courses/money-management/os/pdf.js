@@ -81,7 +81,7 @@
           text(p, spaced(META.state), M + 88, PH - 58, 7.5, f.bold, [138, 109, 18]);
           text(p, META.org, M + 88, PH - 84, 21, f.serif, NAVY);
           text(p, META.trio, M + 88, PH - 100, 8.5, f.sans, MUTED);
-          var mx = 392, my = PH - 56, rows = [['Course', META.course], ['Cohort', META.cohort], ['Instructor', META.instructor], ['Date', global.MMPaper.classDate(report.submitted)], ['Location', META.location]];
+          var mx = 392, my = PH - 56, rows = global.MMPaper.metaRows(global.MMPaper.classDate(report.submitted));
           line(p, mx - 8, my + 10, mx - 8, my - 60, 1.6, GOLD);
           rows.forEach(function (row, k) { text(p, row[0], mx, my - k * 12.5, 7.5, f.bold, NAVY); text(p, row[1], mx + 50, my - k * 12.5, 7.5, f.sans, INK); });
           line(p, M, PH - 130, PW - M, PH - 130, 1.6, NAVY); line(p, M, PH - 134, PW - M, PH - 134, 0.7, GOLD);
@@ -129,7 +129,7 @@
         r.byDomain.forEach(function (d, k) {
           var col = k % 2, rowk = Math.floor(k / 2), x = M + col * 266, y = dy - rowk * 14;
           text(p1, d.name, x, y, 8, f.sans);
-          box(p1, x + 128, y, 90, 6, RULE); box(p1, x + 128, y, 90 * (d.total ? d.correct / d.total : 0), 6, NAVY);
+          box(p1, x + 142, y, 80, 6, RULE); box(p1, x + 142, y, 80 * (d.total ? d.correct / d.total : 0), 6, NAVY);
           right(p1, d.correct + '/' + d.total, x + 250, y, 8, f.bold, NAVY);
         });
         var y1 = tableHead(p1, dy - 70);

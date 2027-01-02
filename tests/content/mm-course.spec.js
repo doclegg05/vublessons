@@ -95,3 +95,15 @@ test('the Week 6 course review leaves no lines to write on', () => {
 test('no lesson or worksheet tells learners to close the browser tab they still need', () => {
   for (const f of pages.filter(p => /week-0\d\/(presentation|worksheet)\.html$/.test(p))) expect(text(fs.readFileSync(f, 'utf8')), path.relative(dir, f)).not.toMatch(/on the browser tab to close it/);
 });
+
+test('the letterhead on reports and paper tests leaves out class details that are not set', () => {
+  const Paper = require('../../courses/money-management/os/paper.js');
+  const html = Paper.letterhead({ dateText: 'x' });
+  expect(html).not.toMatch(/to be set/i);
+  expect(html).not.toContain('<dd></dd>');
+  expect(html).not.toContain('Location');
+  expect(Paper.metaRows('x').map(r => r[0])).toEqual(['Course', 'Cohort', 'Instructor', 'Date']);
+  const had = Paper.META.location;
+  Paper.META.location = 'Room 1';
+  try { expect(Paper.letterhead({ dateText: 'x' })).toContain('<dt>Location</dt><dd>Room 1</dd>'); } finally { Paper.META.location = had; }
+});
