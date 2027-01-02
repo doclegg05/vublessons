@@ -53,3 +53,11 @@ body.vub-has-shell .vub-help-fab{display:none!important}
   .vub-help .label,.vub-instr .label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .vub-instr .chev{font-size:15px}
 }
+/* Narrowest phones: the name takes two lines so it clears the text-size buttons. */
+@media (max-width:359px){
+  .vub-appbar .in{padding:0 8px;gap:6px}
+  .vub-appbar a.home{gap:7px}
+  .vub-appbar a.home>span{line-height:1}
+  .vub-appbar a.home br{display:none}
+  .vub-appbar .bn{display:block;white-space:normal;line-height:1.02;max-width:5.6em}
+}
