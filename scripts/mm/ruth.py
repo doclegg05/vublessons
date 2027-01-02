@@ -74,3 +74,5 @@ WHERE = [
         (['Karen Mills', 'Daughter', '304-555-0148'], False),
         (['David Dawson', 'Son, in Ohio', '614-555-0163'], True)]),
 ]
+# Whole rows the class adds to the page in Week 3. The starter does not have them. The finished copy does.
+WHERE_ADDED = {'Papers': ['Marriage certificate', 'Metal box, hall closet'], 'People to call': ['Dr. Sample', 'Doctor', '304-555-0170']}

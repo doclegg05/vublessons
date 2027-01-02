@@ -80,7 +80,7 @@ WEEK = dict(
                  step('Read the signature page', ['Find the locked notary line.', 'Click [Next section].'], '[Section 8 of 9], What the agent promises.', form(7, 'Signature and notary', [('locked', 'Your signature, and date', 'Not signed'), ('locked', 'Notary public', 'Not notarized')], ['2', 'button']), notes='This form has a place for a notary and no lines for witnesses. The medical form needs both.'),
                  step('Read what David promises', ['Read [In plain words] together.', 'Click [Next section].'], '[Finished], and “Every practice box is filled in.”', form(8, 'What the agent promises', [('text', 'Do what Ruth would want. Keep her money apart. Write down every dollar. Stop when she dies or cancels the form.', '')], ['1', 'button']), stuck=('It says boxes are still empty?', 'That is fine for practice. Use [Go to] at the top to find an empty one.'), notes='A good way to test an agent: hand them these pages and ask, “Will you do this?”'),
                  check('Ruth signs the real form on Monday. She feels fine. When can David use it?', ['On Monday', 'Only when a doctor says she is ill', 'After she dies'], 0, 'It starts right away unless she writes something else. After she dies, it no longer works.'),
-                 close_practice('financial'),
+                 close_practice(),
              ]),
         dict(app='word', jump='The registry', goals=[3], title='Prepare the registry cover sheet',
              what='The [WV e-Directive Registry] keeps a copy of your medical form for the people treating you.', make='a cover sheet for faxing or mailing Ruth’s medical form.',
@@ -88,7 +88,7 @@ WEEK = dict(
              slides=[
                  tell('What the registry does.', ['It keeps a copy of your [medical] form.', 'Health care providers who treat you can see it in an emergency.', 'Joining is a choice. The form is valid either way.', 'Your financial form does [not] go there.'],
                       'Ruth marked “Yes, I opt in” last week. Tell the class to give copies to their doctor and representative too. The registry does not replace that.'),
-             ] + open_starter(5) + [
+             ] + open_starter(5, on_course_page=True) + [
                  step('Add the fax number', ['Click the box next to [Fax]. Type «844-616-1415»', 'Click the box next to [From]. Type «' + R.NAME + '»'], 'the fax number and Ruth’s name.', cover(('To', 'Phone', 'Fax', 'From'), ['2,2', '3,2']), stuck=('Clicked the wrong box?', 'Press {Ctrl} and {Z} together to undo, then click again.'), notes='One wrong digit sends private papers to a stranger. Read the number back in pairs.'),
                  step('Count the pages', ['Click the box next to [Pages, with this one]. Type «4»', 'Click the last box. Type «' + COVER[5][1] + '»'], 'every box filled in.', cover(tuple(k for k, _ in COVER), ['5,2', '6,2']), notes='The combined form is three pages. The cover sheet makes four.'),
                  step('Check before you send', ['Scroll down to [Before you send it]. Read the four lines together.', 'Say why each one matters.'], 'four boxes to check by hand on paper.', ('word_letter', dict(doc='Registry cover sheet', lines=[('Before you send it', 'h2'), ('The form is signed, witnessed and notarized.', 'check'), ('“Yes, I opt in” is marked on the form.', 'check'), ('Every page of the form is here, in order.', 'check'), ('I am sending a copy. The original stays with me.', 'check')], targets=[])), notes='Do not check them for Ruth. Her form is practice, so it is never sent.'),

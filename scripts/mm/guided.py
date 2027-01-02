@@ -163,7 +163,8 @@ def build_week(n, w, target):
     add(w['title'], f'<p class="open-sub">{e(w["hero"])}</p><div class="mm-scene"><p class="mm-scene-h">{e(sc["head"])}</p>' + ''.join(f'<p>{e(x)}</p>' for x in sc['lines']) + '</div>',
         'warm-up', kind='opener', notes='Welcome learners by name. The class works together: you show each step on the projector and everyone does it at their own computer. Press the right arrow for each action. F is full screen, N shows notes, Z enlarges a picture and O shows all slides. ' + w.get('hero_notes', ''))
     add('Start with what you know.', f'<div class="sheet"><p class="mission-prompt">{e(w["warm"])}</p><p>Share one example. Passing is welcome.</p></div>', 'warm-up', kind='warm', notes=w['warm_notes'])
-    part_of = {g: k for k, p in enumerate(parts) for g in p['goals']}
+    part_of = {g: k for k, p in reversed(list(enumerate(parts))) for g in p['goals']}  # the part where each goal starts
+    assert all(parts[part_of[k]]['app'] == g['app'] for k, g in enumerate(goals)), (n, part_of)
     rows = '<ol class="rows g-goal-rows">' + ''.join(
         f'<li>{ui.app_badge(g["app"], "sm")}<span><b>Part {part_of[k] + 1} · {e(w["apps"][g["app"]].replace("Microsoft ", ""))}:</b> {md(g["short"])}.</span></li>' for k, g in enumerate(goals)) + '</ol>'
     add("Today's goals", f'<p class="g-lead">By the end of class, you can:</p>{rows}<p class="g-foot">{e(w["goals_foot"])}</p>', 'intro', kind='goals', notes=w['goals_notes'])
@@ -249,9 +250,11 @@ def build_week(n, w, target):
     def stuck_box(pairs):
         return '<div class="stuck"><h4>IF YOU GET STUCK</h4>' + ''.join(f'<p><b>{md(a)}</b> {md(b)}</p>' for a, b in pairs) + '</div>' if pairs else ''
 
-    def check_box(cs):
-        return '<div class="check"><h4>CHECK YOURSELF</h4>' + ''.join(
-            f'<p>{e(c["question"])}</p><p>' + ' · '.join(f'{chr(65 + j)}. {e(ch)}' for j, ch in enumerate(c['choices'])) + '</p><p>My answer: <span class="ln"></span></p>' for c in cs) + '</div>' if cs else ''
+    def check_box(cs, write=True):
+        """write: leave a line for each answer. The course review is spoken, so it has none."""
+        line = '<p>My answer: <span class="ln"></span></p>' if write else ''
+        return f'<div class="check"><h4>{"CHECK YOURSELF" if write else "ANSWER TOGETHER"}</h4>' + ''.join(
+            f'<p>{e(c["question"])}</p><p>' + ' · '.join(f'{chr(65 + j)}. {e(ch)}' for j, ch in enumerate(c['choices'])) + f'</p>{line}' for c in cs) + '</div>' if cs else ''
 
     def stucks(items):
         return [s['stuck'] for s in items if s['kind'] == 'step' and s.get('stuck')][:4]
@@ -264,7 +267,7 @@ def build_week(n, w, target):
         body = f'<p>{md(ws)}</p>' + g.get('ws_html', '')
         if any(s['kind'] in ('step', 'read') for s in g['slides']):
             body += steps_list(g['slides'])
-        extra = stuck_box(stucks(g['slides'])) + check_box(checks)
+        extra = stuck_box(stucks(g['slides'])) + check_box(checks, g.get('ws_write', True))
         return f'<section class="mission g-part"><div class="mhead"><div><div class="k">{e(g["name"].upper())}</div><h2>{e(g["label"])}</h2></div></div>{body}<div class="{"two" if checks and stucks(g["slides"]) else "one"}">{extra}</div></section>'
 
     def key_checks(items):

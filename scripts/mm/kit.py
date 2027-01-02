@@ -48,14 +48,16 @@ def ready(week, extra=None):
     return dict(title='Open the worksheet', what='The worksheet has every step from today, with a box to check for each one.', steps=steps + (extra or []))
 
 
-def open_starter(week):
-    """Download this week's starter, allow editing, and save it in the class folder."""
+def open_starter(week, on_course_page=False):
+    """Download this week's starter, allow editing, and save it in the class folder.
+    on_course_page: the step before this one already returned to the course page."""
     starter, _, _, name, app = FILES[week]
     kind = {'excel': 'Excel Workbook (*.xlsx)', 'word': 'Word Document (*.docx)'}[app]
     prog = {'excel': 'Excel', 'word': 'Word'}[app]
     first = week == 1
     out = [
-        step('Open the starter file', ['Click the back arrow to return to the course page.', f'Under [Week {week}], click [Starter file]. In the [Downloads] box, click [Open file].'],
+        step('Open the starter file', [f'On the course page, under [Week {week}], click [Starter file].', 'In the [Downloads] box, click [Open file].'] if on_course_page else
+             ['Click the back arrow to return to the course page.', f'Under [Week {week}], click [Starter file]. In the [Downloads] box, click [Open file].'],
              f'the file opening in {prog}.', ('course_page', dict(target='starter', week=week, title=TITLES[week], starter=starter)), app='edge',
              stuck=('It opened inside the browser?', f'Look at the top for [Download] or [Open in desktop app], click it, then click [Open file].'),
              notes='The starter already has everything from earlier weeks, so anyone who missed a class is ready to go.'),
@@ -138,6 +140,8 @@ def open_practice(week, form):
                  notes='The red bar stays at the top the whole time. It says: practice form, not valid, do not sign.')]
 
 
-def close_practice(form):
-    return step('Close the practice form', ['Click [Start over] at the top to clear every box.', 'Click the [X] on the browser tab to close it.'], 'the practice form is gone. Nothing was saved.', None,
-                card=['The real forms are on paper.', 'They stay with you, not on this computer.'], card_head='Remember', app='form', notes='The page also clears itself when it is closed or refreshed. Collect nothing.')
+def close_practice():
+    """Leave by the back arrow. Closing the tab would also close the course page and lose what was typed on the worksheet."""
+    return step('Close the practice form', ['Click [Start over] at the top to clear every box.', 'Click the back arrow at the top left.'], 'the course page. Nothing on the practice form was saved.', None,
+                stuck=('Still on the practice form?', 'Click the back arrow one more time.'),
+                card=['The real forms are on paper.', 'They stay with you, not on this computer.'], card_head='Remember', app='form', notes='Keep the browser tab open. Closing it clears anything typed on the worksheet. The practice form also clears itself when you leave it. Collect nothing.')

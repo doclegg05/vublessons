@@ -125,3 +125,24 @@ test('the skip link moves focus into the lesson and stays on the same slide', as
   await page.waitForFunction(() => window.MMDeck);
   await expect(title).toHaveText(before);
 });
+
+for (const [week, form, after] of [[4, 'medical', 'Worksheet'], [5, 'financial', 'Starter file']]) test(`Week ${week}: the back arrow leaves the practice form, and the worksheet keeps its typing`, async ({ page }) => {
+  await page.goto(`${base}/index.html`);
+  const card = page.locator(`#week-${week}`);
+  await card.getByRole('link', { name: 'Worksheet' }).click();
+  await page.locator('textarea').first().fill('my three ways');
+  await page.goBack();
+  await card.getByRole('link', { name: 'Practice form' }).click();
+  await expect(page).toHaveURL(new RegExp(`practice/${form}-form`));
+  while (!await page.locator('.part:not([hidden]) [data-fill="1"]').count()) await page.locator('[data-next]').click();
+  await page.locator('.part:not([hidden]) [data-fill="1"]').first().fill('Ruth Dawson');
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await page.goBack();
+  await expect(card.getByRole('link', { name: after })).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`practice/${form}-form`));
+  expect(await page.locator('[data-fill="1"]').evaluateAll(all => all.filter(x => x.value).length)).toBe(0);
+  await page.goBack();
+  await card.getByRole('link', { name: 'Worksheet' }).click();
+  await expect(page.locator('textarea').first()).toHaveValue('my three ways');
+});

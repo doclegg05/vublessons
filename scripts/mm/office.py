@@ -258,6 +258,8 @@ def where_everything_is(path, state):
             out = [[''] * len(head)] * (5 if heading in ('Accounts', 'Bills', 'Papers') else 4)
         else:
             out = [[row[0]] + [''] * (len(head) - 1) if (typed and state == 'starter') else row for row, typed in rows]
+            if state == 'finished' and heading in R.WHERE_ADDED:
+                out.append(R.WHERE_ADDED[heading])
         body += table(head, out)
     document(path, 'Where everything is', body, 'Keep this with your important papers. Tell one person you trust where it is.')
 
@@ -273,7 +275,7 @@ def cover_sheet(path, state):
     body += table(['', ''], [[k, v if k in fill else ''] for k, v in COVER_LINES], header=False)
     body += para('Before you send it', 'Heading2')
     for t in ('The form is signed, witnessed and notarized.', '“Yes, I opt in” is marked on the form.', 'Every page of the form is here, in order.', 'I am sending a copy. The original stays with me.'):
-        body += tick(t, state == 'finished')
+        body += tick(t)  # left empty in the finished copy too: Ruth's form is practice and is never sent
     body += para('Mailing instead of faxing?', 'Heading2')
     for t in ('WV e-Directive Registry', '64 Medical Center Drive', 'PO Box 9022 Health Sciences North', 'Morgantown, WV 26506-9022'):
         body += para(t)
@@ -301,8 +303,8 @@ def binder(path, state):
     rows = [[f'{i + 1}. {t}', '' if blank or (state == 'starter' and i in typed) else v] for i, (t, v) in enumerate(FIRST_DAYS)]
     body += table(['What to do', 'Who, or where to look'], rows)
     body += para('What goes in the binder', 'Heading2')
-    for i, t in enumerate(BINDER):
-        body += tick(t, state == 'finished' and i < 6)
+    for t in BINDER:
+        body += tick(t)  # the class reads this list and checks nothing
     body += para('Who knows where this binder is', 'Heading2') + para('____________________' if blank else ('Karen Mills' if state == 'finished' else ''))
     document(path, 'Family binder', body, 'Keep the binder somewhere safe that your family can reach. A bank safe-deposit box may be hard to open right away.')
 

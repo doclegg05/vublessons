@@ -72,7 +72,7 @@ WEEK = dict(
               home='Start your binder with one page. Next week is [test day]: no lesson, just the test and the last class papers.', home_notes='Hand out the blank binder page and the Where to get this signed sheet. Next week also has time to sign for anyone who is not ready today.'),
     after=[
         dict(jump='Course review', name='Review', app='paper', minutes=15, label='Course review: answer together', before_wrap=True, slides=REVIEW,
-             ws='We answer review questions together from the big screen. Nothing to write.', answer='These are group questions, not test questions. Re-teach anything the class misses.'),
+             ws='We answer review questions together from the big screen. Nothing to write.', ws_write=False, answer='These are group questions, not test questions. Re-teach anything the class misses.'),
         dict(jump='Signing (optional)', name='Signing', app='paper', minutes=36, label='Private form check and optional signing',
              ws='Signing is a choice. You can sign today, next week, somewhere else, or not at all.',
              answer='Staff may point out a blank line. Staff never suggest an answer. VUB keeps no copy of any form.',

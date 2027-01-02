@@ -71,3 +71,27 @@ test('every Office file is a real zip package', () => {
   expect(files.length).toBe(15);
   for (const f of files) expect(fs.readFileSync(path.join(dir, 'files', f)).subarray(0, 2).toString(), f).toBe('PK');
 });
+
+test('each goal on the goals slide names the part where that goal is first taught', () => {
+  for (let n = 1; n <= 6; n++) {
+    const deck = read(`weeks/week-0${n}/presentation.html`);
+    const shown = [...deck.match(/g-goal-rows[\s\S]*?<\/ol>/)[0].matchAll(/<b>Part (\d) · [^<]*:<\/b> (.*?)<\/span>/g)].map(m => [text(m[2]), +m[1]]);
+    const first = {};
+    for (const s of deck.split('<section').slice(1)) {
+      const part = s.match(/Part (\d) of \d/), goals = [...s.matchAll(/Goal \d:<\/span> (.*?)<\/p>/g)];
+      if (part) for (const g of goals) first[text(g[1])] ??= +part[1];
+    }
+    expect(shown.length, `week ${n}`).toBeGreaterThan(2);
+    for (const [goal, part] of shown) expect(part, `week ${n}: ${goal}`).toBe(first[goal]);
+  }
+});
+
+test('the Week 6 course review leaves no lines to write on', () => {
+  const review = read('weeks/week-06/worksheet.html').split('<section').find(s => s.includes('Nothing to write'));
+  expect(review).toContain('ANSWER TOGETHER');
+  expect(review).not.toContain('My answer');
+});
+
+test('no lesson or worksheet tells learners to close the browser tab they still need', () => {
+  for (const f of pages.filter(p => /week-0\d\/(presentation|worksheet)\.html$/.test(p))) expect(text(fs.readFileSync(f, 'utf8')), path.relative(dir, f)).not.toMatch(/on the browser tab to close it/);
+});

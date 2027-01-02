@@ -99,7 +99,7 @@ WEEK = dict(
     ],
     early=dict(app='paper', points=['Read the Frequently Asked Questions page that comes with the official form. Pick one to read aloud.', 'As a class, list good questions to ask a person before naming them.', 'Think of two people who could witness for you. You don’t have to say who.'],
                notes='Good questions: Will you follow my wishes even if you disagree? Can you get here quickly? Can you talk to doctors? Do you want this job?'),
-    wrap=dict(steps=[close_practice('medical')], show=['You can name the three medical forms.', 'You can say what the living will wording refuses.', 'You can pick two people who could witness.'],
+    wrap=dict(steps=[close_practice()], show=['You can name the three medical forms.', 'You can say what the living will wording refuses.', 'You can pick two people who could witness.'],
               show_notes='Ask the class to answer together. Do not ask anyone what they plan to choose.',
               home='Read one form at home. Talk with the person you might name. Fill in only what you are sure of, and [do not sign].', home_notes='Hand out the Do yours at home sheet. We sign at the end of Week 6. Thank the class. This is hard work, and they did it.'),
     words=[('Advance directive', 'A form that speaks for you when you are too sick to speak.'), ('Living will', 'Says what you want if you are dying and cannot speak.'), ('Medical power of attorney', 'Names a person to make health care decisions when you cannot.'), ('Representative', 'The person you name for medical decisions.'), ('Successor', 'The backup person.'), ('Principal', 'The person whose form it is.'), ('Notary', 'A person the state allows to check ID and watch people sign.')],
